@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Elite FF - Sensibilidade Premium Free Fire OB53</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo-container">
+                <h1 class="logo">ELITE FF</h1>
+                <p class="subtitle">Sensibilidade Premium Free Fire OB53</p>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- SEARCH AND FILTER SECTION -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="deviceSearch" 
+                        class="search-input" 
+                        placeholder="🔍 Buscar dispositivo..."
+                        autocomplete="off"
+                    >
+                    <button class="clear-search" id="clearSearch">✕</button>
+                </div>
+            </section>
+
+            <!-- OS SELECTOR -->
+            <section class="os-section">
+                <label class="section-label">SISTEMA OPERACIONAL</label>
+                <div class="button-group">
+                    <button class="os-btn active" data-os="Android">
+                        <span class="os-icon">🤖</span> Android
+                    </button>
+                    <button class="os-btn" data-os="Apple">
+                        <span class="os-icon">🍎</span> Apple
+                    </button>
+                </div>
+            </section>
+
+            <!-- DEVICE SELECTOR -->
+            <section class="device-section">
+                <label class="section-label">DISPOSITIVO</label>
+                <select id="deviceSelect" class="device-select">
+                    <option value="">Selecione um dispositivo...</option>
+                </select>
+            </section>
+
+            <!-- GAMMA SELECTOR -->
+            <section class="gamma-section">
+                <label class="section-label">GAMA DE SENSIBILIDADE</label>
+                <div class="button-group gamma-group">
+                    <button class="gamma-btn" data-gamma="BAIXA">
+                        <span class="gamma-icon">⬇️</span>
+                        <span class="gamma-text">BAIXA</span>
+                        <span class="gamma-range">120-150</span>
+                    </button>
+                    <button class="gamma-btn active" data-gamma="MÉDIA">
+                        <span class="gamma-icon">⬆️</span>
+                        <span class="gamma-text">MÉDIA</span>
+                        <span class="gamma-range">150-180</span>
+                    </button>
+                    <button class="gamma-btn" data-gamma="ALTA">
+                        <span class="gamma-icon">⬆️⬆️</span>
+                        <span class="gamma-text">ALTA</span>
+                        <span class="gamma-range">180-200</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- DPI TOGGLE -->
+            <section class="dpi-section">
+                <label class="section-label">MODO DPI</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="dpiToggle" class="toggle-input">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">
+                            <span class="toggle-off">SEM DPI</span>
+                            <span class="toggle-on">COM DPI</span>
+                        </span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- HZ SELECTOR -->
+            <section class="hz-section">
+                <label class="section-label">TAXA DE ATUALIZAÇÃO</label>
+                <div class="button-group hz-group">
+                    <button class="hz-btn" data-hz="60">60Hz</button>
+                    <button class="hz-btn active" data-hz="90">90Hz</button>
+                    <button class="hz-btn" data-hz="120">120Hz</button>
+                </div>
+            </section>
+
+            <!-- CONFIGURATION PANEL -->
+            <section class="config-panel">
+                <h2 class="panel-title">⚙️ CONFIGURAÇÃO ATUAL</h2>
+                <div class="config-grid">
+                    <div class="config-item">
+                        <span class="config-label">RANGO</span>
+                        <span class="config-value" id="configGamma">MÉDIA</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">MODO</span>
+                        <span class="config-value" id="configMode">SEM DPI</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">DISPOSITIVO</span>
+                        <span class="config-value" id="configDevice">-</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">SISTEMA</span>
+                        <span class="config-value" id="configOS">Android</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">Hz</span>
+                        <span class="config-value" id="configHz">90Hz</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-label">DPI</span>
+                        <span class="config-value" id="configDPI">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SENSITIVITY DISPLAY -->
+            <section class="sensitivity-display">
+                <h2 class="panel-title">🎯 SENSIBILIDADES</h2>
+                <div class="sensitivity-grid">
+                    <div class="sensitivity-item">
+                        <span class="sensitivity-label">GENERAL</span>
+                        <span class="sensitivity-value" id="senseGeneral">-</span>
+                    </div>
+                    <div class="sensitivity-item">
+                        <span class="sensitivity-label">PUNTO ROJO</span>
+                        <span class="sensitivity-value" id="sensePuntoRojo">-</span>
+                    </div>
+                    <div class="sensitivity-item">
+                        <span class="sensitivity-label">MIRA X2</span>
+                        <span class="sensitivity-value" id="senseMiraX2">-</span>
+                    </div>
+                    <div class="sensitivity-item">
+                        <span class="sensitivity-label">MIRA X4</span>
+                        <span class="sensitivity-value" id="senseMiraX4">-</span>
+                    </div>
+                    <div class="sensitivity-item" id="dpiDisplayItem" style="display: none;">
+                        <span class="sensitivity-label">DPI</span>
+                        <span class="sensitivity-value" id="senseDPI">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCORES DISPLAY -->
+            <section class="scores-display">
+                <h2 class="panel-title">📊 ANÁLISE DE PERFORMANCE</h2>
+                <div class="scores-grid">
+                    <div class="score-card">
+                        <span class="score-label">PRECISION SCORE</span>
+                        <div class="score-value-container">
+                            <span class="score-value" id="precisionScore">-</span>
+                            <span class="score-percent">%</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-bar-fill" id="precisionBar"></div>
+                        </div>
+                        <span class="score-class" id="precisionClass">-</span>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-label">DEVICE SCORE</span>
+                        <div class="score-value-container">
+                            <span class="score-value" id="deviceScore">-</span>
+                            <span class="score-percent">%</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-bar-fill" id="deviceBar"></div>
+                        </div>
+                        <span class="score-class" id="deviceClass">-</span>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-label">PERFORMANCE CLASS</span>
+                        <span class="performance-class" id="performanceClass">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACTION BUTTONS -->
+            <section class="action-buttons">
+                <button class="btn btn-primary" id="generateBtn">
+                    <span class="btn-icon">⚡</span>
+                    <span class="btn-text" id="btnText">GERAR SEM DPI</span>
+                </button>
+            </section>
+
+            <!-- HISTORY SECTION -->
+            <section class="history-section">
+                <h2 class="panel-title">📜 HISTÓRICO</h2>
+                <div class="history-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total de Gerações</span>
+                        <span class="stat-value" id="totalGenerations">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Dispositivo Mais Usado</span>
+                        <span class="stat-value" id="mostUsedDevice">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Melhor Precision</span>
+                        <span class="stat-value" id="bestPrecision">-</span>
+                    </div>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="history-empty">Nenhuma geração realizada ainda...</p>
+                </div>
+                <button class="btn btn-secondary" id="clearHistory">
+                    <span class="btn-icon">🗑️</span>
+                    Limpar Histórico
+                </button>
+            </section>
+
+            <!-- EXPORT SECTION -->
+            <section class="export-section">
+                <button class="btn btn-secondary" id="exportBtn">
+                    <span class="btn-icon">📋</span>
+                    Exportar Configuração
+                </button>
+                <button class="btn btn-secondary" id="importBtn">
+                    <span class="btn-icon">📥</span>
+                    Importar Configuração
+                </button>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>Elite FF v1.0 | Otimizado para Free Fire OB53</p>
+        </footer>
+    </div>
+
+    <!-- MODAL FOR EXPORT -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Exportar Configuração</h2>
+            <textarea id="exportText" class="export-textarea" readonly></textarea>
+            <button class="btn btn-primary" id="copyBtn">Copiar para Clipboard</button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="devices.js"></script>
+    <script src="ScriptPremium.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
